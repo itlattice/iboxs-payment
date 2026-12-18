@@ -1,5 +1,7 @@
 ### 项目来历
+
 - 支付宝/微信支付调用一直是PHP开发者经常遇到的情况，各种接口，各种参数调用，SDK代码又太多，很多用不上，所以本项目应运而生，提供多种接口，难度很小，从启动支付到回调验签，都有函数一次性解决。代码量小，冗余低；
+
 * 本分支项目目前暂时仅直接支持Laravel、Thinkphp、IBoxs框架，其他框架使用需要手动进行配置，具体看下方具体说明。
 * 本分支功能将全面支持微信支付V3接口和支付宝刷脸支付等。
 * 很多接口尚未完善，若有需要的接口这里还没有的，可提issue。
@@ -12,20 +14,27 @@
 * 若你使用的微信回调验签方式是平台证书，请参阅https://pay.weixin.qq.com/doc/v3/merchant/4013053420 转为微信公钥文件，并在配置的`publicKeySerial`参数内填写平台证书序列号，如果你已经使用的微信公钥，那么可直接使用，并在`publicKeySerial`参数内填写公钥ID。
 * 更多的配置说明，请参考下方配置文件示例后的具体说明
 * 若有疑问或者bug，可提issue，或者联系QQ320587491  微信：itlattices
+* Go语言版本的正在开发中：
+  * https://github.com/itlattice/iboxs-gopayment.git
 
 ### 安装方法
+
 * 推荐使用composer
+
 ```
 composer require iboxs/payment
 ```
 
 #### 更新注意
+
 * 如果你之前已在使用本组件，请注意，本组件3.0版本为破坏性更新，代码和结构被完全重构，若你之前的项目已跑的很好，不建议更新至3.0以上版本。
 * 如果你使用的PHP版本是8.0以下版本（不含8.0），可使用旧版本的本组件，调用方法不一致，请查看具体版本的文档。
 
 ### 配置
+
 * Laravel/ThinkPHP框架
-    * 需要在config文件夹下创建一个文件payment.php文件，内容为：
+  * 需要在config文件夹下创建一个文件payment.php文件，内容为：
+
 ```php
 <?php
 return [
@@ -68,6 +77,7 @@ return [
 
 * 具体的调用方法和示例程序，请查阅test文件夹下的具体demo。
 * 注意：若在laravel/thinkphp框架下使用，则无需调用setConfig方法，可直接调用具体的接口，若在其他框架下使用的，也不想调用setConfig方法时，可将下列函数放入公共函数文件内即可：
+
 ```php
 // 这里只做示例，请根据实际情况调整
 function config(string $key){
@@ -76,6 +86,7 @@ function config(string $key){
 ```
 
 * 若发现报错，可调用在`$r=$payment->run();`之后的获得的支付结果对象的`getRequestData`方法获取原始请求参数(若直接返回false，则为请求失败或者参数配置问题，请检查你的网络和配置是否完整)，以排查原因，例如：
+
 ```
 $payment=Payment::wechatCloseTrade($out_trade_no);
 $r=$payment->run();
@@ -89,11 +100,15 @@ if($r['code']!=0){
 ```
 
 #### 回调验签
+
 * 支付宝支付
+
 ```
 $notifyResult=Notify::Alipay();  //返回false为验签失败，成功将返回一个回调数据对象，便于后续处理
 ```
+
 * 微信支付
+
 ```
 $notifyResult=Notify::Wechat();  //返回false为验签失败，成功将返回一个回调数据对象(已解密)，便于后续处理
 ```
